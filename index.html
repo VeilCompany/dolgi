@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0c">
+<title>долги.</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b0b0c'/><circle cx='22' cy='22' r='4' fill='%233d6bff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f6f5;--sf:#fff;--ink:#0b0b0c;--mu:#8b8b8f;--ln:#e7e7e6;--ac:#3d6bff;--acs:#3d6bff1a;--bad:#e5484d;--ok:#30a46c}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0b0c;--sf:#141416;--ink:#f3f3f2;--mu:#76767c;--ln:#232326;--ac:#5b82ff;--acs:#5b82ff22}}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-font-smoothing:antialiased}
+body{font:400 15px/1.5 Geist,Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-feature-settings:"tnum","ss01"}
+button,input,select{font:inherit;color:inherit}
+.w{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:12px}
+.logo{font-weight:600;font-size:19px;letter-spacing:-.03em}.logo i{color:var(--ac);font-style:normal}
+.nr{display:flex;gap:8px;align-items:center}
+.seg{display:flex;background:var(--sf);border:1px solid var(--ln);border-radius:99px;padding:3px}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:99px;font-size:13px;color:var(--mu);cursor:pointer;transition:.2s}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.b{border:0;border-radius:99px;padding:10px 18px;font-size:14px;font-weight:500;cursor:pointer;transition:.2s;background:var(--ink);color:var(--bg);white-space:nowrap}
+.b:hover{opacity:.85}.b.g{background:var(--sf);color:var(--ink);border:1px solid var(--ln)}.b.a{background:var(--ac);color:#fff}
+.b.s{padding:6px 12px;font-size:12.5px}
+.lbl{font-size:13px;color:var(--mu)}
+.hero{padding:56px 0 40px}
+.hl{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.big{font-size:clamp(52px,10vw,112px);font-weight:500;letter-spacing:-.055em;line-height:.95;margin-top:14px}
+.big small{font-size:.38em;color:var(--mu);letter-spacing:-.02em;margin-left:.15em}
+.pc{text-align:right}.pc b{display:block;font-size:clamp(32px,5vw,52px);font-weight:500;letter-spacing:-.04em;line-height:1;margin-top:10px;color:var(--ac)}
+.track{height:6px;background:var(--ln);border-radius:9px;margin-top:36px;overflow:hidden;display:flex;gap:2px}
+.track i{display:block;height:100%;background:var(--ac);border-radius:9px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.tl{display:flex;justify-content:space-between;margin-top:10px;font-size:12.5px;color:var(--mu)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.st{padding:22px 20px 22px 0}.st+.st{padding-left:20px;border-left:1px solid var(--ln)}
+.st b{display:block;font-size:22px;font-weight:500;letter-spacing:-.03em;margin-top:6px}
+.st span{font-size:12.5px;color:var(--mu)}
+@media(max-width:720px){.stats{grid-template-columns:1fr 1fr}.st:nth-child(3){border-left:0;padding-left:0}.st:nth-child(n+3){border-top:1px solid var(--ln)}.hide-m{display:none}}
+section{padding:48px 0 8px}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:12px}
+h2{font-size:20px;font-weight:500;letter-spacing:-.03em}
+.chart{position:relative;height:200px}
+.bars{position:absolute;inset:0 0 22px 0;display:flex;align-items:flex-end;gap:3px}
+.bars div{flex:1;background:var(--ln);border-radius:4px 4px 1px 1px;min-height:2px;position:relative;transition:height .6s cubic-bezier(.2,.8,.2,1);cursor:default}
+.bars div.v{background:var(--ink)}.bars div.t{background:var(--ac)}
+.bars div:hover::after{content:attr(data-t);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:12px;padding:5px 9px;border-radius:8px;white-space:nowrap;z-index:2}
+.axis{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;font-size:11.5px;color:var(--mu)}
+.ins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:18px;overflow:hidden}
+.ins div{background:var(--sf);padding:20px 22px;font-size:14.5px;color:var(--mu);line-height:1.5}
+.ins div b{color:var(--ink);font-weight:500}.ins div em{font-style:normal;display:block;color:var(--ink);font-size:24px;font-weight:500;letter-spacing:-.03em;margin-bottom:6px}
+.ins .up{color:var(--ok)}.ins .dn{color:var(--bad)}
+@media(max-width:720px){.ins{grid-template-columns:1fr}}
+.list{border-top:1px solid var(--ln)}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:center;padding:20px 0;border-bottom:1px solid var(--ln)}
+.row .n{font-weight:500;font-size:16px;letter-spacing:-.01em}.row .n span{font-size:11.5px;color:var(--mu);margin-left:8px;font-weight:400}
+.row .sub{font-size:12.5px;color:var(--mu);margin-top:2px}.row .sub.bad{color:var(--bad)}.row .sub.ok{color:var(--ok)}
+.mini{height:4px;background:var(--ln);border-radius:9px;overflow:hidden}.mini i{display:block;height:100%;background:var(--ink);border-radius:9px;transition:width .8s}
+.row.done .mini i{background:var(--ok)}
+.mt{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin-top:8px}
+.rr{text-align:right}.rr b{font-size:17px;font-weight:500;letter-spacing:-.02em}
+.acts{display:flex;gap:6px;justify-content:flex-end;margin-top:6px;opacity:.0;transition:.2s}
+.row:hover .acts,.acts:focus-within{opacity:1}
+@media(hover:none){.acts{opacity:1}}
+.lk{background:none;border:0;font-size:12.5px;color:var(--mu);cursor:pointer;padding:2px 4px}.lk:hover{color:var(--ink)}.lk.dg{color:var(--bad)}
+@media(max-width:720px){.row{grid-template-columns:1fr auto;gap:10px 16px}.row .pg{grid-column:1/-1;grid-row:2}}
+.hist{font-size:14px}
+.h{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--ln);align-items:center}
+.h .d{color:var(--mu);font-size:12.5px;width:110px;flex:none}.h .w2{flex:1}.h .s{text-align:right;font-weight:500}
+.h .s small{display:block;color:var(--mu);font-weight:400;font-size:11.5px}
+.empty{color:var(--mu);padding:40px 0;text-align:center;font-size:14px}
+footer{padding:56px 0 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mu);align-items:center}
+footer input{width:70px;background:transparent;border:0;border-bottom:1px solid var(--ln);padding:2px 0;text-align:center;font-size:12.5px;color:var(--ink);outline:none}
+footer .fb{display:flex;gap:14px}
+dialog{margin:auto;border:0;border-radius:24px;background:var(--sf);color:var(--ink);padding:28px;width:min(440px,calc(100% - 32px));box-shadow:0 30px 80px #0004}
+dialog::backdrop{background:#0006;backdrop-filter:blur(6px)}
+dialog h3{font-size:22px;font-weight:500;letter-spacing:-.03em;margin-bottom:20px}
+.f{display:grid;gap:14px}.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f label{display:block;font-size:12.5px;color:var(--mu);margin-bottom:6px}
+.f input,.f select{width:100%;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:16px;outline:none;transition:.2s;appearance:none}
+.f input:focus,.f select:focus{border-color:var(--ac);box-shadow:0 0 0 4px var(--acs)}
+.amt{font-size:28px!important;font-weight:500;letter-spacing:-.03em}
+.cur{display:flex;gap:6px}.cur button{flex:1;border:1px solid var(--ln);background:var(--bg);border-radius:12px;padding:10px;cursor:pointer;font-size:14px}
+.cur button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dl{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:99px;font-size:13.5px;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.fade{animation:fd .6s both}@keyframes fd{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="w">
+  <nav>
+    <div class="logo">долги<i>.</i></div>
+    <div class="nr">
+      <div class="seg" id="curSeg"><button data-c="RUB">₽</button><button data-c="USD">$</button><button data-c="USDT">₮</button></div>
+      <button class="b g hide-m" data-a="newDebt">Новый долг</button>
+      <button class="b" data-a="newPay">Внести платёж</button>
+    </div>
+  </nav>
+
+  <div class="hero fade">
+    <div class="hl">
+      <div><div class="lbl">Осталось отдать</div><div class="big" id="left">0</div></div>
+      <div class="pc"><div class="lbl">Закрыто</div><b id="pct">0%</b></div>
+    </div>
+    <div class="track"><i id="bar" style="width:0"></i></div>
+    <div class="tl"><span id="tl1"></span><span id="tl2"></span></div>
+  </div>
+
+  <div class="stats fade">
+    <div class="st"><span>Отдано всего</span><b id="sPaid">—</b></div>
+    <div class="st"><span>Сегодня</span><b id="sToday">—</b></div>
+    <div class="st"><span>Средний темп в день</span><b id="sAvg">—</b></div>
+    <div class="st"><span>Закрою полностью</span><b id="sFc">—</b></div>
+  </div>
+
+  <section>
+    <div class="sh"><h2>Платежи по дням</h2><div class="seg" id="rangeSeg"><button data-r="14">14д</button><button data-r="30">30д</button><button data-r="90">90д</button></div></div>
+    <div class="chart"><div class="bars" id="bars"></div><div class="axis" id="axis"></div></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Аналитика</h2></div>
+    <div class="ins" id="ins"></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Кому должен</h2><button class="b g s" data-a="newDebt">+ Добавить</button></div>
+    <div class="list" id="debts"></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>История</h2></div>
+    <div class="hist" id="hist"></div>
+  </section>
+
+  <footer>
+    <div>1 $ = <input id="rUSD" type="number" step="0.01"> ₽ &nbsp;·&nbsp; 1 USDT = <input id="rUSDT" type="number" step="0.01"> ₽ &nbsp;<span id="rInfo"></span></div>
+    <div class="fb"><button class="lk" id="exp">Скачать бэкап</button><button class="lk" id="impB">Загрузить бэкап</button><input type="file" id="imp" accept=".json" hidden></div>
+  </footer>
+</div>
+
+<dialog id="dDebt"><form class="f" id="fDebt" method="dialog">
+  <h3 id="dTitle">Новый долг</h3>
+  <div><label>Кому</label><input id="dName" required placeholder="Имя или сервис" autocomplete="off"></div>
+  <div><label>Сумма</label><input id="dAmt" class="amt" type="number" step="any" min="0" required placeholder="0" inputmode="decimal"></div>
+  <div><label>Валюта</label><div class="cur" id="dCur"><button type="button" data-v="RUB">₽ Рубли</button><button type="button" data-v="USD">$ Доллары</button><button type="button" data-v="USDT">₮ USDT</button></div></div>
+  <div><label>Вернуть до — необязательно</label><input id="dDue" type="date"></div>
+  <div class="dl"><button type="button" class="b g" data-a="close">Отмена</button><button class="b">Сохранить</button></div>
+</form></dialog>
+
+<dialog id="dPay"><form class="f" id="fPay" method="dialog">
+  <h3>Платёж</h3>
+  <div><label>Кому отдал</label><select id="pDebt"></select></div>
+  <div><label>Сумма</label><input id="pAmt" class="amt" type="number" step="any" min="0" required placeholder="0" inputmode="decimal"></div>
+  <div class="f2">
+    <div><label>Валюта</label><select id="pCur"><option value="RUB">₽ RUB</option><option value="USD">$ USD</option><option value="USDT">₮ USDT</option></select></div>
+    <div><label>Дата</label><input id="pDate" type="date" required></div>
+  </div>
+  <div class="dl"><button type="button" class="b g" data-a="close">Отмена</button><button class="b a">Записать</button></div>
+</form></dialog>
+
+<div id="toast"></div>
+
+<script>
+{
+const LS='debts_v1',LSR='rates_v2';
+const DEF={debts:[],pays:[],cur:'RUB',range:30,rates:{USD:82.61,USDT:82.99}};
+let S=DEF;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(LS)||'null')||{})}catch(e){}
+if(!S.rates)S.rates=DEF.rates;
+let UI={edit:null,conf:null,dCur:'RUB'};
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+const uid=()=>Math.random().toString(36).slice(2,10);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SYM={RUB:'₽',USD:'$',USDT:'₮'};
+const R=()=>({RUB:1,USD:+S.rates.USD||1,USDT:+S.rates.USDT||1});
+const conv=(a,f,t)=>{const r=R();return a*r[f]/r[t]};
+const num=(a,c)=>{const d=c==='RUB'?0:2;return (Math.round(a*10**d)/10**d).toLocaleString('ru-RU',{maximumFractionDigits:d})};
+const fmt=(a,c=S.cur)=>num(a,c)+' '+SYM[c];
+const dk=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const today=()=>dk(new Date());const DAY=864e5;
+const fd=(k,o={day:'numeric',month:'long'})=>new Date(k+'T00:00').toLocaleDateString('ru-RU',o);
+const plural=(n,a,b,c)=>{n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m>1&&m<5?b:m===1?a:c};
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
+
+async function rates(){
+  try{
+    const j=await (await fetch('https://open.er-api.com/v6/latest/USD')).json();
+    const r={USD:+j.rates.RUB.toFixed(2),USDT:+j.rates.RUB.toFixed(2)};
+    try{const c=await (await fetch('https://api.coingecko.com/api/v3/simple/price?ids=tether&vs_currencies=rub')).json();if(c.tether&&c.tether.rub)r.USDT=+c.tether.rub.toFixed(2)}catch(e){}
+    S.rates=r;S.rt=Date.now();save();render();
+  }catch(e){}
+}
+
+const paidOf=d=>S.pays.filter(p=>p.debt===d.id).reduce((s,p)=>s+conv(p.amt,p.cur,d.cur),0);
+function stats(){
+  const c=S.cur;let total=0,paid=0;
+  S.debts.forEach(d=>{const a=conv(d.amt,d.cur,c);total+=a;paid+=Math.min(conv(paidOf(d),d.cur,c),a)});
+  const by={};S.pays.forEach(p=>{by[p.date]=(by[p.date]||0)+conv(p.amt,p.cur,c)});
+  const sum=(f,t)=>{let s=0;for(let i=f;i<t;i++)s+=by[dk(Date.now()-i*DAY)]||0;return s};
+  const first=S.pays.map(p=>p.date).sort()[0];
+  const span=first?Math.max(1,Math.min(30,Math.round((new Date(today())-new Date(first))/DAY)+1)):0;
+  const avg=span?sum(0,span)/span:0,l7=sum(0,7),p7=sum(7,14);
+  let streak=0;for(let i=0;i<4000;i++){if(by[dk(Date.now()-i*DAY)])streak++;else if(i)break}
+  const best=Object.entries(by).sort((a,b)=>b[1]-a[1])[0];
+  return {total,paid,left:Math.max(total-paid,0),by,avg,l7,p7,trend:p7>0?(l7-p7)/p7*100:null,streak,best,days:Object.keys(by).length,pct:total?paid/total*100:0};
+}
+
+function render(){
+  document.querySelectorAll('#curSeg button').forEach(b=>b.classList.toggle('on',b.dataset.c===S.cur));
+  document.querySelectorAll('#rangeSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.r===S.range));
+  if(document.activeElement!==$('rUSD'))$('rUSD').value=S.rates.USD;
+  if(document.activeElement!==$('rUSDT'))$('rUSDT').value=S.rates.USDT;
+  $('rInfo').textContent=S.rt?'· обновлено '+new Date(S.rt).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'';
+  const st=stats(),c=S.cur;
+  $('left').innerHTML=esc(num(st.left,c))+'<small>'+SYM[c]+'</small>';
+  const p=Math.min(100,st.pct);
+  $('pct').textContent=(p>0&&p<99.95?p.toFixed(1):p.toFixed(0))+'%';
+  $('bar').style.width=p+'%';
+  $('tl1').textContent=st.total?`Отдано ${fmt(st.paid)}`:'Добавь первый долг';
+  $('tl2').textContent=st.total?`из ${fmt(st.total)}`:'';
+  const td=st.by[today()]||0;
+  $('sPaid').textContent=fmt(st.paid);
+  $('sToday').textContent=td?'+'+fmt(td):'0';
+  $('sAvg').textContent=fmt(st.avg);
+  let fc='—';
+  if(st.total&&st.left<=0)fc='Готово';
+  else if(st.avg>0){const n=Math.ceil(st.left/st.avg);fc=fd(dk(Date.now()+n*DAY),{day:'numeric',month:'short',year:'2-digit'}).replace(' г.','')}
+  $('sFc').textContent=fc;
+
+  // chart
+  const n=S.range,days=[];for(let i=n-1;i>=0;i--){const k=dk(Date.now()-i*DAY);days.push({k,v:st.by[k]||0})}
+  const max=Math.max(...days.map(d=>d.v),1);
+  $('bars').style.gap=n>30?'1px':'3px';
+  $('bars').innerHTML=days.map(d=>`<div class="${d.v?(d.k===today()?'t':'v'):''}" style="height:${d.v?Math.max(3,d.v/max*100):1.5}%" data-t="${esc(fd(d.k,{day:'numeric',month:'short'}))} · ${esc(fmt(d.v))}"></div>`).join('');
+  const ax=[days[0],days[Math.floor(n/2)],days[n-1]];
+  $('axis').innerHTML=ax.map(d=>`<span>${esc(fd(d.k,{day:'numeric',month:'short'}))}</span>`).join('');
+
+  // insights
+  const I=[];
+  if(st.avg>0&&st.left>0){const d=Math.ceil(st.left/st.avg);I.push(`<em>${d} ${plural(d,'день','дня','дней')}</em>до полного закрытия при текущем темпе ${fmt(st.avg)} в день.`)}
+  if(st.trend!==null)I.push(`<em class="${st.trend>=0?'up':'dn'}">${st.trend>=0?'+':'−'}${Math.abs(st.trend).toFixed(0)}%</em>темп за 7 дней к прошлой неделе: ${fmt(st.l7)} против ${fmt(st.p7)}.`);
+  if(td>0&&st.left>0)I.push(`<em>−${(td/(st.left+td)*100).toFixed(2)}%</em>от остатка закрыто сегодня.`);
+  if(st.avg>0&&st.left>0){const a=Math.ceil(st.left/st.avg),b=Math.ceil(st.left/(st.avg*1.2));I.push(`<em>−${a-b} ${plural(a-b,'день','дня','дней')}</em>если поднять темп на 20% — до ${fmt(st.avg*1.2)} в день.`)}
+  S.debts.filter(d=>d.due&&paidOf(d)<d.amt-1e-9).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,2).forEach(d=>{
+    const rest=d.amt-paidOf(d);
+    if(d.due<today())I.push(`<em class="dn">Просрочено</em><b>${esc(d.name)}</b>: осталось ${fmt(rest,d.cur)}, срок был ${fd(d.due)}.`);
+    else{const k=Math.max(1,Math.round((new Date(d.due)-new Date(today()))/DAY)+1);I.push(`<em>${fmt(rest/k,d.cur)} / день</em>нужно, чтобы закрыть <b>${esc(d.name)}</b> к ${fd(d.due)}.`)}
+  });
+  const open=S.debts.filter(d=>paidOf(d)<d.amt-1e-9).map(d=>({d,l:conv(d.amt-paidOf(d),d.cur,c)})).sort((a,b)=>a.l-b.l);
+  if(open.length>1)I.push(`<em>${esc(open[0].d.name)}</em>закрой первым — осталось всего ${fmt(open[0].l)}. Метод снежного кома.`);
+  if(st.streak>1)I.push(`<em>${st.streak} ${plural(st.streak,'день','дня','дней')} подряд</em>с платежами. Не прерывай серию.`);
+  if(st.best)I.push(`<em>${fmt(st.best[1])}</em>рекорд за день — ${fd(st.best[0])}. Всего дней с платежами: ${st.days}.`);
+  if(st.total&&st.left<=0)I.unshift(`<em class="up">Всё закрыто</em>Ни одного долга. Отличная работа.`);
+  if(!I.length)I.push(`<em>Пока пусто</em>Добавь долг и внеси первый платёж — здесь появятся прогнозы и проценты.`);
+  if(I.length%2)I.push(`<em>${S.debts.length} ${plural(S.debts.length,'долг','долга','долгов')}</em>открыто ${open.length}, закрыто ${S.debts.length-open.length}.`);
+  $('ins').innerHTML=I.slice(0,8).map(t=>`<div>${t}</div>`).join('');
+
+  // debts
+  $('debts').innerHTML=S.debts.length?S.debts.map(d=>{
+    const pd=paidOf(d),pc=Math.min(100,pd/d.amt*100),done=pd>=d.amt-1e-9,late=d.due&&d.due<today()&&!done,rest=Math.max(d.amt-pd,0);
+    const sub=done?'<div class="sub ok">Закрыт</div>':late?`<div class="sub bad">Просрочен с ${fd(d.due)}</div>`:d.due?`<div class="sub">До ${fd(d.due)}</div>`:'<div class="sub">Без срока</div>';
+    const acts=UI.edit===d.id?'':`<div class="acts"><button class="lk" data-a="pay" data-id="${d.id}">Платёж</button><button class="lk" data-a="edit" data-id="${d.id}">Изменить</button><button class="lk ${UI.conf===d.id?'dg':''}" data-a="del" data-id="${d.id}">${UI.conf===d.id?'Точно?':'Удалить'}</button></div>`;
+    return `<div class="row ${done?'done':''}"><div><div class="n">${esc(d.name)}<span>${esc(d.cur)}</span></div>${sub}</div>
+      <div class="pg"><div class="mini"><i style="width:${pc}%"></i></div><div class="mt"><span>${fmt(Math.min(pd,d.amt),d.cur)} из ${fmt(d.amt,d.cur)}</span><span>${pc.toFixed(pc<10?1:0)}%</span></div></div>
+      <div class="rr"><b>${fmt(rest,d.cur)}</b>${S.cur!==d.cur&&rest?`<div class="sub">≈ ${fmt(conv(rest,d.cur,c))}</div>`:''}${acts}</div></div>`}).join('')
+    :'<div class="empty">Здесь появятся твои долги</div>';
+
+  const sel=$('pDebt'),prev=sel.value;
+  sel.innerHTML=S.debts.map(d=>`<option value="${esc(d.id)}">${esc(d.name)} — ${esc(d.cur)}</option>`).join('');
+  if(prev&&S.debts.some(d=>d.id===prev))sel.value=prev;
+
+  const ps=[...S.pays].sort((a,b)=>b.date.localeCompare(a.date)||b.ts-a.ts).slice(0,40);
+  $('hist').innerHTML=ps.length?ps.map(p=>{const d=S.debts.find(x=>x.id===p.debt);
+    return `<div class="h"><span class="d">${fd(p.date,{day:'numeric',month:'short',year:'numeric'})}</span><span class="w2">${d?esc(d.name):'—'}</span><span class="s">${fmt(p.amt,p.cur)}${p.cur!==c?`<small>≈ ${fmt(conv(p.amt,p.cur,c))}</small>`:''}</span><button class="lk ${UI.conf===p.id?'dg':''}" data-a="delp" data-id="${p.id}">${UI.conf===p.id?'Удалить?':'×'}</button></div>`}).join('')
+    :'<div class="empty">Платежей пока нет</div>';
+}
+
+function setDCur(v){UI.dCur=v;document.querySelectorAll('#dCur button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+function openDebt(id){
+  UI.edit=id||null;const d=id&&S.debts.find(x=>x.id===id);
+  $('dTitle').textContent=d?'Изменить долг':'Новый долг';
+  $('dName').value=d?d.name:'';$('dAmt').value=d?d.amt:'';$('dDue').value=d&&d.due||'';setDCur(d?d.cur:'RUB');
+  $('dDebt').showModal();
+}
+function openPay(id){
+  if(!S.debts.length){openDebt();return toast('Сначала добавь долг')}
+  if(id)$('pDebt').value=id;
+  const d=S.debts.find(x=>x.id===$('pDebt').value);if(d)$('pCur').value=d.cur;
+  $('pAmt').value='';$('pDate').value=today();$('dPay').showModal();$('pAmt').focus();
+}
+$('dCur').onclick=e=>{const b=e.target.closest('button');if(b)setDCur(b.dataset.v)};
+$('fDebt').onsubmit=e=>{const amt=parseFloat($('dAmt').value);if(!(amt>0))return e.preventDefault();
+  const o={name:$('dName').value.trim(),cur:UI.dCur,amt,due:$('dDue').value||null};
+  if(UI.edit)S.debts=S.debts.map(x=>x.id===UI.edit?Object.assign({},x,o):x);
+  else S.debts=[...S.debts,Object.assign({id:uid(),created:today()},o)];
+  toast(UI.edit?'Сохранено':'Долг добавлен');UI.edit=null;save();render()};
+$('pDebt').onchange=()=>{const d=S.debts.find(x=>x.id===$('pDebt').value);if(d)$('pCur').value=d.cur};
+$('fPay').onsubmit=e=>{const amt=parseFloat($('pAmt').value);if(!(amt>0))return e.preventDefault();
+  S.pays=[...S.pays,{id:uid(),debt:$('pDebt').value,amt,cur:$('pCur').value,date:$('pDate').value||today(),ts:Date.now()}];
+  save();render();toast('Записано. Минус '+fmt(amt,$('pCur').value))};
+$('curSeg').onclick=e=>{if(e.target.dataset.c){S.cur=e.target.dataset.c;save();render()}};
+$('rangeSeg').onclick=e=>{if(e.target.dataset.r){S.range=+e.target.dataset.r;save();render()}};
+['rUSD','rUSDT'].forEach(id=>$(id).onchange=()=>{const v=parseFloat($(id).value);if(v>0){S.rates=Object.assign({},S.rates,{[id.slice(1)]:v});save();render();toast('Курс сохранён')}});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+  if(a==='newDebt')return openDebt();
+  if(a==='newPay')return openPay();
+  if(a==='close')return b.closest('dialog').close();
+  if(a==='pay')return openPay(id);
+  if(a==='edit')return openDebt(id);
+  if(a==='del'){if(UI.conf!==id)UI.conf=id;else{S.debts=S.debts.filter(d=>d.id!==id);S.pays=S.pays.filter(p=>p.debt!==id);UI.conf=null;save();toast('Удалено')}}
+  if(a==='delp'){if(UI.conf!==id)UI.conf=id;else{S.pays=S.pays.filter(p=>p.id!==id);UI.conf=null;save()}}
+  render();
+});
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+$('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='dolgi-'+today()+'.json';a.click()};
+$('impB').onclick=()=>$('imp').click();
+$('imp').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(!Array.isArray(j.debts)||!Array.isArray(j.pays))throw 0;S=Object.assign({},DEF,j);save();render();toast('Бэкап загружен')}catch(x){toast('Это не файл бэкапа')}};
+
+render();rates();
+}
+</script>
+</body>
+</html>
